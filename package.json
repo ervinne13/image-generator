@@ -1,0 +1,16 @@
+{
+  "name": "image-generator",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "register": "node scripts/register.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
