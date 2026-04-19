@@ -11,6 +11,7 @@ const profileRoutes = require('./routes/profiles');
 const imageRoutes = require('./routes/images');
 const generateRoutes = require('./routes/generate');
 const userRoutes = require('./routes/user');
+const adminRoutes = require('./routes/admin');
 
 initSchema();
 
@@ -33,6 +34,7 @@ app.use('/api/profiles', profileRoutes);
 app.use('/api/images', imageRoutes);
 app.use('/api/generate', generateRoutes);
 app.use('/api/user', userRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use('/samples', express.static(path.join(__dirname, '../samples')));
 

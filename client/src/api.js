@@ -52,3 +52,7 @@ export const generate = {
 export const user = {
   lastInput: () => request('/api/user/last-input'),
 };
+
+export const admin = {
+  allOutputs: () => request('/api/admin/all-outputs'),
+};

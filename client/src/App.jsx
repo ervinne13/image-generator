@@ -4,6 +4,8 @@ import Login from './pages/Login';
 import Home from './pages/Home';
 import ProfileGallery from './pages/ProfileGallery';
 import SeedConfig from './pages/SeedConfig';
+import MyProfiles from './pages/MyProfiles';
+import AllOutputs from './pages/AllOutputs';
 import { auth } from './api';
 
 export default function App() {
@@ -21,24 +23,16 @@ export default function App() {
     );
   }
 
+  const guard = (el) => user ? el : <Navigate to="/login" replace />;
+
   return (
     <Routes>
-      <Route
-        path="/login"
-        element={user ? <Navigate to="/" replace /> : <Login onLogin={setUser} />}
-      />
-      <Route
-        path="/"
-        element={user ? <Home user={user} onLogout={() => setUser(null)} /> : <Navigate to="/login" replace />}
-      />
-      <Route
-        path="/gallery/:profileId"
-        element={user ? <ProfileGallery user={user} /> : <Navigate to="/login" replace />}
-      />
-      <Route
-        path="/seed"
-        element={user ? <SeedConfig /> : <Navigate to="/login" replace />}
-      />
+      <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login onLogin={setUser} />} />
+      <Route path="/" element={guard(<Home user={user} onLogout={() => setUser(null)} />)} />
+      <Route path="/profiles" element={guard(<MyProfiles user={user} />)} />
+      <Route path="/gallery/:profileId" element={guard(<ProfileGallery user={user} />)} />
+      <Route path="/seed" element={guard(<SeedConfig />)} />
+      <Route path="/all-outputs" element={guard(<AllOutputs />)} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

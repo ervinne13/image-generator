@@ -223,7 +223,20 @@ export default function Home({ user, onLogout }) {
       <div className="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur border-b border-zinc-800 px-4 py-3 flex items-center justify-between">
         <h1 className="font-semibold text-zinc-100">Image Generator</h1>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-zinc-500">{user.username}</span>
+          {user.username === import.meta.env.VITE_SECRET_USERNAME && (
+            <button
+              onClick={() => navigate('/all-outputs')}
+              className="text-xs text-violet-400 hover:text-violet-300 transition-colors"
+            >
+              All images
+            </button>
+          )}
+          <button
+            onClick={() => navigate('/profiles')}
+            className="text-xs text-zinc-400 hover:text-zinc-200 transition-colors"
+          >
+            {user.username}
+          </button>
           <button onClick={handleLogout} className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors">
             Sign out
           </button>
